@@ -1,0 +1,81 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* ── Category Color Palette (CSS Custom Properties) ────────────────
+   These variables are read by JavaScript (readColorPaletteFromCSS)
+   to build the runtime colorPalette array.  Theme classes override
+   them so a single JS code-path works for every timeline variant. */
+:root {
+    --category-1-color: #C36D53;
+    --category-2-color: #66B973;
+    --category-3-color: #E7B75C;
+    --category-4-color: #305C7A;
+    --category-5-color: #C6CB74;
+    --category-6-color: #5e72c7;
+    --category-7-color: #764ba2;
+    --category-8-color: #993b6f;
+    --category-9-color: #e74c3c;
+    --category-10-color: #f39c12;
+    --category-11-color: #2ecc71;
+    --category-12-color: #1abc9c;
+    --category-13-color: #3498db;
+    --category-14-color: #9b59b6;
+    --category-15-color: #e67e22;
+    --category-16-color: #AE563C;
+}
+
+/* Israel theme – overrides category colors */
+.theme-israel {
+    --category-1-color: #D39C67;
+    --category-2-color: #67D3C3;
+    --category-3-color: #67A7D3;
+    --category-4-color: #10B981;
+    --category-5-color: #8B5CF6;
+    --category-6-color: #0891B2;
+    --category-7-color: #DB2777;
+    --category-8-color: #D39C67;
+    --category-9-color: #059669;
+    --category-10-color: #7C3AED;
+    --category-11-color: #E11D48;
+    --category-12-color: #0D9488;
+    --category-13-color: #2563EB;
+    --category-14-color: #9333EA;
+    --category-15-color: #EA580C;
+    --category-16-color: #4F46E5;
+}
+
+/* ── Timeline Layout Dimensions (CSS Custom Properties) ─────────────
+   Single source of truth for the vertical geometry of the desktop
+   timeline. Override only --tl-height in media queries; all derived
+   positions recalculate automatically. */
+:root {
+    --tl-margin-top:       40px;
+    --tl-height:           850px;
+    --tl-events-top:       25px;
+    --tl-line-bottom-gap:  70px;   /* gap from container bottom to timeline line */
+    --tl-events-line-gap:  55px;   /* gap between events-bottom and timeline line */
+    --tl-bottom-reserved:  110px;  /* fixed bottom bar height + its bottom margin */
+
+    /* Derived — all cascade automatically from --tl-height */
+    --tl-line-top:         calc(var(--tl-height) - var(--tl-line-bottom-gap));
+    --tl-arrow-top:        calc(var(--tl-line-top) + 3px);
+    --tl-reflection-top:   calc(var(--tl-line-top) + 6px);
+    --tl-years-top:        calc(var(--tl-line-top) + 10px);
+    --tl-events-height:    calc(var(--tl-line-top) - var(--tl-events-top) - var(--tl-events-line-gap));
+}
+
+body {
+    font-family: 'Segoe UI';
+    background-color: #f5f5f5;
+    background-size: 20px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding-top: 0;
+}

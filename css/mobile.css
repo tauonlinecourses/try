@@ -1,0 +1,434 @@
+/* ============================================
+   MOBILE RESPONSIVE STYLES
+   ============================================
+   
+   Breakpoints:
+   - Mobile: < 768px
+   - Tablet: 768px - 1024px
+   - Desktop: > 1024px
+   
+   This file contains mobile-specific overrides
+   for all components. Desktop styles are the base.
+   ============================================ */
+
+/* ==================== BASE MOBILE STYLES ==================== */
+@media (max-width: 767px) {
+    body {
+        padding-top: 0;
+        padding-bottom: 0;
+    }
+}
+
+/* ==================== TIMELINE MOBILE STYLES ==================== */
+@media (max-width: 767px) {
+    .timeline-container {
+        height: 100vh; /* Full viewport height for mobile */
+        margin-top: 0;
+        transform: none; /* Ensure no transform that could affect fixed positioning */
+        will-change: auto;
+    }
+    
+    .timeline-scrollable {
+        /* Better touch scrolling on mobile */
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-x: contain;
+        transform: none;
+        will-change: auto;
+        margin-top: 70px;
+        /* Allow horizontal pan (single finger scroll) but let JS handle pinch-zoom */
+        touch-action: pan-x;
+    }
+    
+    .events-layer {
+        top: 60px; /* Below categories menu */
+        height: calc(100vh - 60px - 150px); /* Viewport-relative: from 60px top to 150px from bottom (where timeline line is) */
+    }
+}
+
+/* ==================== CATEGORIES MENU MOBILE ==================== */
+@media (max-width: 767px) {
+    .categories-menu {
+        top: 10px; /* Position below header elements */
+        padding: 4px 6px;
+        gap: 4px;
+        max-width: 100%;
+        /* Ensure horizontal layout */
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        /* Allow horizontal scrolling if needed */
+        overflow-x: auto;
+        overflow-y: visible;
+        -webkit-overflow-scrolling: touch;
+        /* Hide scrollbar but keep functionality */
+        scrollbar-width: none;
+    }
+    
+    .categories-menu::-webkit-scrollbar {
+        display: none;
+    }
+    
+    .category-btn {
+        /* Smaller buttons for mobile - compact layout */
+        width: auto;
+        min-width: 55px;
+        max-width: 85px;
+        height: 22px;
+        font-size: 14px;
+        padding: 0 6px;
+        /* Slightly smaller skew for compact look */
+        transform: skewX(-10deg);
+    }
+    
+    .category-btn span {
+        transform: skewX(10deg);
+    }
+}
+
+/* ==================== TIMELINE BOTTOM BAR MOBILE ==================== */
+@media (max-width: 767px) {
+    .timeline-bottom-bar {
+        width: calc(100% - 16px);
+        padding: 8px;
+        gap: 8px;
+        flex-direction: column;
+        align-items: stretch;
+        bottom: 10px;
+    }
+    
+    /* Hide minimap on mobile */
+    .timeline-minimap {
+        display: none !important;
+    }
+    
+    .zoom-control-group {
+        flex-direction: row;
+        justify-content: center;
+        gap: 12px;
+    }
+}
+
+/* ==================== ZOOM CONTROLS MOBILE ==================== */
+@media (max-width: 767px) {
+    .zoom-btn {
+        /* Larger touch targets */
+        width: 48px;
+        height: 48px;
+        min-width: 48px;
+        min-height: 48px;
+    }
+    
+    .zoom-icon {
+        width: 24px;
+        height: 24px;
+    }
+}
+
+/* ==================== EVENTS MOBILE STYLES ==================== */
+@media (max-width: 767px) {
+    .event {
+        /* Larger touch targets */
+        min-height: 30px;
+    }
+    
+    .event-block {
+        height: 28px; /* Slightly taller for easier tapping */
+        min-width: 40px; /* Minimum width for touch */
+    }
+    
+    .event-title {
+        /* Adjust font size if needed */
+        font-size: 12px;
+    }
+    
+    /* Hide tooltip preview card on mobile */
+    .event-tooltip {
+        display: none !important;
+    }
+}
+
+/* ==================== TIMELINE LINE MOBILE ==================== */
+@media (max-width: 767px) {
+    .timeline-line {
+        position: absolute;
+        top: calc(100vh - 210px); /* Viewport-relative: 150px from bottom, matching events-layer bottom */
+        left: 0;
+        z-index: 100;
+    }
+    
+    .reflection-layer {
+        display: none; /* Hide reflection on mobile for cleaner look */
+    }
+}
+
+/* ==================== YEAR LABELS MOBILE ==================== */
+@media (max-width: 767px) {
+    .years-layer {
+        position: absolute;
+        top: calc(100vh - 200px); /* Position just below timeline line (line is at 150px from bottom + 6px height) */
+        left: 0;
+        z-index: 99;
+    }
+    
+    .year-label {
+        font-size: 16px;
+    }
+}
+
+/* ==================== BRAND & WATERMARK MOBILE ==================== */
+@media (max-width: 767px) {
+    .brand-sticker {
+        width: 80px;
+        height: auto;
+        top: 10px;
+        left: auto;
+        right: 10px;
+        transform: none; /* Remove centered transform */
+    }
+    
+    .brand-sticker:hover {
+        transform: translate3d(0, 2px, 0) scale(1.02) rotate(3deg);
+    }
+    
+    .watermark-logos {
+        top: auto;
+        bottom: 10px;
+        left: 10px;
+        opacity: 0.9; /* More subtle on mobile */
+    }
+    
+    .watermark-logos img {
+        max-width: 50px;
+    }
+}
+
+/* ==================== INFO BUTTON MOBILE ==================== */
+@media (max-width: 767px) {
+    .info-button {
+        width: 40px;
+        height: 40px;
+        font-size: 20px;
+        top: 10px;
+        left: 10px;
+    }
+}
+
+/* ==================== MODAL MOBILE STYLES ==================== */
+/* Note: Some modal styles already exist in modal.css, 
+   but we'll add mobile-specific enhancements here */
+
+@media (max-width: 767px) {
+    /* Full screen modal on mobile */
+    .modal {
+        padding: 0;
+    }
+    
+    .modal-content {
+        width: 100%;
+        height:95%;
+        max-width: 100%;
+        max-height: 100%;
+        margin: 0;
+        border-radius: 0;
+        animation: none;
+    }
+    
+    .modal-hero {
+        height: 150px;
+        flex-shrink: 0;
+    }
+    
+    .modal-inner {
+        padding: 16px;
+        flex: 1;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .modal-title {
+        font-size: 20px;
+        line-height: 1.3;
+    }
+    
+    .modal-nav-btn {
+        /* Fixed size - don't grow or shrink */
+        width: 110px;
+        height: 44px;
+        min-width: 110px;
+        max-width: 110px;
+        min-height: 44px;
+        max-height: 44px;
+        padding: 0 10px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+    
+    .modal-navigation {
+        gap: 10px;
+        flex-wrap: nowrap;
+        justify-content: center;
+    }
+    
+    /* Stack modal body content vertically on mobile */
+    .modal-body {
+        flex-direction: column;
+        gap: 16px;
+        flex: 1;
+        overflow-y: auto;
+    }
+    
+    .modal-videos {
+        width: 100%;
+        position: static;
+    }
+    
+    .modal-footer {
+        flex-shrink: 0;
+    }
+}
+
+/* ==================== INFO MODAL MOBILE ==================== */
+@media (max-width: 767px) {
+    .info-modal-content {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+    
+    .info-modal-body {
+        flex-direction: column;
+        flex: 1;
+        overflow-y: auto;
+    }
+    
+    .info-modal-video-section {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .info-modal-content-sections {
+        width: 100%;
+    }
+}
+
+/* ==================== UTILITY MOBILE STYLES ==================== */
+@media (max-width: 767px) {
+    /* Ensure touch-friendly spacing (exclude modal-nav-btn, modal-close-btn, and video-icon which have fixed sizes) */
+    button:not(.modal-nav-btn):not(.modal-close-btn), a:not(.video-icon) {
+        min-height: 44px; /* Apple's recommended minimum touch target */
+    }
+    
+    /* Prevent text selection on UI elements during touch */
+    .category-btn,
+    .zoom-btn,
+    .modal-nav-btn {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-tap-highlight-color: transparent;
+    }
+}
+
+/* ==================== TABLET STYLES (768px - 1024px) ==================== */
+@media (min-width: 768px) and (max-width: 1024px) {
+    .timeline-container {
+        height: 700px;
+    }
+
+    .events-layer {
+        height: 600px;
+    }
+
+    .timeline-bottom-bar {
+        width: 80vw;
+    }
+
+    .category-btn {
+        width: 135px;
+    }
+}
+
+/* ==================== LANDSCAPE MOBILE ORIENTATION ==================== */
+@media (max-width: 767px) and (orientation: landscape) {
+    .timeline-container {
+        height: 100vh;
+    }
+    
+    .events-layer {
+        top: 70px; /* Smaller top margin in landscape */
+        bottom: 120px; /* Above timeline line */
+        height: auto;
+    }
+    
+    .timeline-line {
+        top: calc(100vh - 90px);
+    }
+    
+    .years-layer {
+        top: calc(100vh - 70px);
+    }
+    
+    .categories-menu {
+        top: 10px !important;
+        padding: 4px 6px;
+        max-width: 100%;
+    }
+    
+    /* Keep full screen modal in landscape too */
+    .modal-content {
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        margin: 0;
+        border-radius: 0;
+    }
+    
+    .modal-hero {
+        height: 100px; /* Smaller hero in landscape for more content space */
+    }
+}
+
+/* ==================== LAPTOP / SHORT DESKTOP (height-based) ==================== */
+/*
+   These breakpoints target desktop-class viewports (width > 1024px) where the
+   viewport height is not tall enough to accommodate the 850px fixed container.
+   Only --tl-height is overridden; all derived positions (line, arrow, reflection,
+   years, events-height) recalculate automatically via the variables in base.css.
+*/
+
+/* Large laptops / short desktops: e.g. 1366×768, 1440×900 */
+@media (min-width: 1025px) and (max-height: 900px) {
+    :root {
+        --tl-height: max(600px, calc(100vh - var(--tl-margin-top) - var(--tl-bottom-reserved)));
+        --tl-events-line-gap: 25px;
+        --tl-line-bottom-gap: 15px;
+    }
+    /* Push timeline down so the line aligns near the minimap.
+       margin-top: 98px is derived so that with justify-content:center on body
+       and a flexible container height of (100vh - 150px), the line always
+       lands at ~y=124 + (containerH - lineBottomGap - pushUpOffset) ≈ minimap top.
+       Body layout is untouched — regular tall-monitor PC is unaffected. */
+    .timeline-container {
+        margin-top: 98px;
+    }
+}
+
+/* Very short laptop screens: e.g. 1280×720, 1366×768 at 125% DPI */
+@media (min-width: 1025px) and (max-height: 750px) {
+    :root {
+        --tl-height: max(520px, calc(100vh - var(--tl-margin-top) - var(--tl-bottom-reserved)));
+        --tl-events-line-gap: 15px;
+        --tl-line-bottom-gap: 15px;
+    }
+    /* Reclaim ~25px of vertical space by moving categories up slightly */
+    .categories-menu {
+        top: 75px;
+    }
+    .category-btn {
+        height: 28px;
+    }
+}

@@ -1,0 +1,73 @@
+/* Info Header: fixed container for title image + info button */
+.info-header {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    flex-direction: row-reverse; /* Keep info button at the far right in RTL */
+    align-items: center;
+    gap: 12px;
+    z-index: 1200;
+}
+
+.timeline-title-image {
+    max-height: 40px;
+    height: auto;
+    width: auto;
+    display: block;
+}
+
+/* Info Button */
+.info-button {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: #464646;
+    border: 2px solid #444444;
+    color: #ffffff;
+    font-family: 'Segoe UI';
+    font-size: 22px;
+    font-weight: 600;
+    font-style: italic;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.info-button:hover {
+    background: #5e5e5e;
+    border-color: #5e5e5e;
+    transform: scale(1.04);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}
+
+.info-button:active {
+    transform: scale(0.95);
+}
+
+.info-button span {
+    margin-top: -2px;
+}
+
+@media (max-width: 768px) {
+    .info-header {
+        top: 10px;
+        right: 10px;
+        gap: 8px;
+    }
+
+    .timeline-title-image {
+        max-height: 44px;
+    }
+
+    .info-button {
+        width: 36px;
+        height: 36px;
+        font-size: 20px;
+    }
+}

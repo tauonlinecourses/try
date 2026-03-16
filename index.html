@@ -1,0 +1,169 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>מהי גזענות | ציר זמן גלובלי</title>
+    <link rel="icon" type="image/png" href="static/images/Favicon_02.png">
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+
+    <div class="categories-menu"></div>
+
+    <div class="watermark-logos" aria-hidden="true">
+        <img src="static/images/Tel_Aviv_university_logo_-_Hebrew.png" alt="">
+
+        <img src="static/images/Mandel_Logo%20b%26w.png" alt="">
+    </div>
+
+    <a class="brand-sticker" href="https://humanities.tau.ac.il/shar_ruach/courses?tab=0" target="_blank" rel="noopener" aria-label="Open course site">
+        <img src="static/images/Course%20Logo%20no%20white%20bg.png" alt="Course logo">
+    </a>
+
+    <!-- Info Header: Timeline title image + Info Button -->
+    <div class="info-header">
+        <button class="info-button" id="infoBtn" aria-label="מידע על הפרויקט">
+            <span>i</span>
+        </button>
+        
+    </div>
+
+    <!-- Timeline Container -->
+    <div class="timeline-container">
+        <div class="timeline-arrow-right" aria-hidden="true"></div>
+        <div class="timeline-scrollable">
+            <!-- Events Layer -->
+            <div id="eventsLayer" class="events-layer"></div>
+            
+            <!-- Timeline Line -->
+            <div class="timeline-line"></div>
+            
+            <!-- Reflection Layer -->
+            <div id="reflectionLayer" class="reflection-layer"></div>
+            
+            <!-- Year Labels Layer -->
+            <div id="yearsLayer" class="years-layer"></div>
+        </div>
+        <div class="timeline-bottom-bar">
+
+            <div class="timeline-minimap" aria-label="Timeline overview">
+                <canvas id="timelineMinimapCanvas"></canvas>
+                <div id="minimapViewport" class="minimap-viewport" aria-hidden="true"></div>
+            </div>
+            <!-- Zoom Controls -->
+            <div class="controls zoom-control-group" aria-label="Zoom controls">
+                <button id="zoomOut" class="zoom-btn" aria-label="Zoom out" title="Zoom out">
+                    <span class="zoom-icon zoom-out-icon" aria-hidden="true"></span>
+                </button>
+                <button id="zoomIn" class="zoom-btn" aria-label="Zoom in" title="Zoom in">
+                    <span class="zoom-icon zoom-in-icon" aria-hidden="true"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Info Modal Popup -->
+    <div id="infoModal" class="modal info-modal">
+        <div class="modal-content info-modal-content">
+            <!-- Close Button -->
+            <button class="modal-close-btn" id="infoModalCloseBtn" aria-label="Close modal">&times;</button>
+            
+            <!-- Modal Inner Content -->
+            <div class="info-modal-inner">
+            <!-- Modal Header -->
+            <div class="info-modal-title">
+                <img id="infoModalTitleImage" class="info-modal-title-image" src="" alt="">
+            </div>
+            
+                <!-- Modal Body - Two columns -->
+                <div class="info-modal-body">
+                    <!-- Left Column - Clickable image (opens PDF) -->
+                    <div class="info-modal-video-section">
+
+                        <a class="info-modal-pdf-link" href="static\files\מבוא לציר הזמן.pdf" target="_blank" rel="noopener noreferrer" aria-label="(PDF)">
+                            <img class="info-modal-pdf-image" src="static/images/הפניה למבוא לציר הזמן.png" alt="מבוא לציר הזמן">
+                            <span class="info-modal-pdf-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                                    <polyline points="15 3 21 3 21 9"/>
+                                    <line x1="10" y1="14" x2="21" y2="3"/>
+                                </svg>
+                            </span>
+                        </a>
+                    </div>
+                    
+                    <!-- Right Column - Content Sections -->
+                    <div class="info-modal-content-sections">
+                        <!-- Content will be populated dynamically from info.json -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Event Modal Popup -->
+    <div id="eventModal" class="modal">
+        <div class="modal-content">
+            <!-- Hero Image Section -->
+            <div class="modal-hero" id="modalHero">
+                <button class="modal-close-btn" id="modalCloseBtn" aria-label="Close modal">&times;</button>
+                <button class="modal-hero-expand-btn" id="modalHeroExpandBtn" aria-label="Expand image" title="Expand image" style="display: none;">
+                    <img src="static/icons/rectangle-expand-vertical-svgrepo-com.svg" alt="" aria-hidden="true">
+                </button>
+            </div>
+            
+            <!-- Modal Inner Content -->
+            <div class="modal-inner">
+                <div class="modal-header">
+                    <div class="modal-years-categories">
+                        <div class="modal-categories" id="modalCategories"></div>
+
+                        <div class="modal-years" id="modalYears"></div>
+                    </div>
+                    <div class="modal-title-wrapper">
+                        <h2 class="modal-title" id="modalTitle"></h2>
+                        <img class="modal-video-icon" id="modalVideoIcon-black" src="static/icons/video-icon-black.svg" alt="Video-Icon" style="display: none;">
+
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-videos" id="modalVideos"></div>
+                    <div class="modal-descriptions" id="modalDescriptions"></div>
+                </div>
+                <div class="modal-footer">
+                    <div class="modal-links-section collapsed">
+                        <div class="modal-links-title" id="modalLinksTitle">
+                            <span>לקריאה נוספת</span>
+                            <svg class="modal-links-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <polyline points="6 9 12 15 18 9"></polyline>
+                            </svg>
+                        </div>
+                        <div class="modal-links" id="modalLinks"></div>
+                    </div>
+                    <div class="modal-navigation">
+                        <button id="prevEventBtn" class="modal-nav-btn">
+                            <span>לאירוע הקודם</span>
+                        </button>
+                        <button id="nextEventBtn" class="modal-nav-btn">
+                            <span>לאירוע הבא</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/visual-effects.js"></script>
+    <script src="js/categories.js"></script>
+    <script src="js/modal.js"></script>
+    <script src="js/timeline.js"></script>
+    <script src="js/minimap.js"></script>
+    <script src="js/zoom.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/image-preloader.js"></script>
+    <script src="js/data-loader.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
